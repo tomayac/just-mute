@@ -18,11 +18,12 @@ import { NPMSHA256HashFetcher } from 'npm-sha256-hash-fetcher';
 // exported. The voices use it too, so their hashes are looked up once.
 const HASH_CACHE = 'experimental_transformers-hash-cache';
 
-// The API's current method, or its older name in an older extension.
+// The API's `getFileHandle()`, bound to the store, when the browser has it.
 function getHandle() {
   const cos = navigator.crossOriginStorage;
-  const method = cos?.getFileHandle ?? cos?.requestFileHandle;
-  return method ? method.bind(cos) : null;
+  return typeof cos?.getFileHandle === 'function'
+    ? cos.getFileHandle.bind(cos)
+    : null;
 }
 
 const JSDELIVR_NPM = 'https://cdn.jsdelivr.net/npm/';
