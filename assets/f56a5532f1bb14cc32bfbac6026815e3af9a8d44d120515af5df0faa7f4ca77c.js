@@ -1,0 +1,1 @@
+const e=`1.30.0`;export{e as version};
